@@ -125,12 +125,20 @@
         return mask;
     }
 
-    /* 默认“真正跳转”方式：新标签打开 */
-    function nav(u) { _open.call(window, u.href, '_blank', 'noopener'); }
+    /* 真正跳转：当前页直接跳转。
+       不用 window.open：移动端/部分浏览器会拦截弹窗，点了没反应，且带 noopener 时
+       open() 永远返回 null，无法判断是否成功；也不用 location.assign/replace：它们
+       被本脚本包装过，直接调用会二次触发拦截弹窗。location.href 赋值最可靠。 */
+    function nav(u) {
+        var url = u.href;
+        try { window.location.href = url; }
+        catch (e) { window.location = url; }
+    }
 
     /* 询问是否跳转（白名单 / 其他外链共用），onGo 为确认后真正执行导航的回调 */
     function showConfirm(url, opts, onGo) {
-        var go = (typeof onGo === 'function') ? onGo : nav;
+        /* 统一用当前页跳转：忽略各入口传入的回调，避免 window.open 被拦截导致“确定后没反应” */
+        var go = nav;
         var mask = buildCard({
             danger: false,
             title: opts.title,
@@ -139,7 +147,7 @@
             dismissable: true
         });
         mask.querySelector('.yk-btn.back').addEventListener('click', function () { mask.remove(); });
-        mask.querySelector('.yk-btn.go').addEventListener('click', function () { mask.remove(); go(); });
+        mask.querySelector('.yk-btn.go').addEventListener('click', function () { mask.remove(); go(url); });
     }
 
     /* 模式 1：白名单（我的官方网站）—— 弹窗询问是否跳转 */
