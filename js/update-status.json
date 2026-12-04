@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "repo": "yhkj-nb/yhkj-nb.github.io",
+  "branch": "main",
+  "checkedAt": "2026-12-04T13:35:00.633Z",
+  "latest": {
+    "sha": "285f28df845ea1f644c1fa9e90b41bd7865419bd",
+    "id": "285f28d",
+    "author": "云痕科技（yhkj-nb）",
+    "verified": false,
+    "time": "2026-12-04T12:27:56Z",
+    "message": "修复拦截弹窗确定后不跳转（nav 未传 url 参数）"
+  },
+  "deployed": {
+    "sha": "285f28df845ea1f644c1fa9e90b41bd7865419bd",
+    "id": "285f28d",
+    "time": "2026-12-04T12:28:00Z"
+  },
+  "upToDate": true,
+  "hasUpdate": false
+}
