@@ -1,0 +1,51 @@
+name: 检查 Pages 更新状态
+
+on:
+  # 每 30 分钟检查一次
+  schedule:
+    - cron: '*/30 * * * *'
+  # 手动触发
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "update-check"
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.PAT_TOKEN || github.token }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 运行更新检查
+        env:
+          CHECK_REPO: yhkj-nb/yhkj-nb.github.io
+          CHECK_BRANCH: main
+          OUT_FILE: js/update-status.json
+          PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/scripts/check-update.js || true
+
+      - name: 提交状态文件
+        run: |
+          git config user.name "yhkj-nb[bot]"
+          git config user.email "yhkj-nb@users.noreply.github.com"
+          git add js/update-status.json
+          if git diff --cached --quiet; then
+            echo "状态文件无变化，跳过提交"
+          else
+            git commit -m "chore: 更新 Pages 版本检查状态"
+            git push origin main
+          fi
