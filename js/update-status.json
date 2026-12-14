@@ -2,19 +2,19 @@
   "ok": true,
   "repo": "yhkj-nb/yhkj-nb.github.io",
   "branch": "main",
-  "checkedAt": "2026-12-14T02:15:19.881Z",
+  "checkedAt": "2026-12-14T17:45:36.645Z",
   "latest": {
-    "sha": "22b5cd0b3603c3ad434ebbfb58a4dba7d673948a",
-    "id": "22b5cd0",
+    "sha": "fc9ab2dc6257b7b41961a89e95cade416af60032",
+    "id": "fc9ab2d",
     "author": "云痕科技（yhkj-nb）",
     "verified": false,
-    "time": "2026-12-13T10:38:28Z",
+    "time": "2026-12-14T02:15:20Z",
     "message": "chore: 更新 Pages 版本检查状态"
   },
   "deployed": {
-    "sha": "22b5cd0b3603c3ad434ebbfb58a4dba7d673948a",
-    "id": "22b5cd0",
-    "time": "2026-12-13T10:38:31Z"
+    "sha": "fc9ab2dc6257b7b41961a89e95cade416af60032",
+    "id": "fc9ab2d",
+    "time": "2026-12-14T02:15:24Z"
   },
   "upToDate": true,
   "hasUpdate": false
